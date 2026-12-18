@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produktfinder Sport</title>
+<meta name="claude:search" content="Klickbarer Prototyp einer Produktfinder-Landingpage für Sportbandagen, Kompressionssocken, Sleeves, Laufsocken, Einlagen und Compression Wear im Stil eines Sport-Onlineshops. Man beantwortet drei bis fünf Fragen zu Anlass, Sportart, Körperregion und Vorlieben und bekommt ein passendes Produkt mit Begründung, Alternative und Tragetipps. Darunter Übersicht je Sportart, Sortiment nach Kategorie und FAQ. Ähnlich einem Produktberater oder Quiz-Funnel.">
+<meta name="description" content="Welcher Support passt zu deinem Sport? Bandagen, Kompressionssocken und Compression Wear von Bauerfeind Sports: in 60 Sekunden zum passenden Produkt, zum Vorbeugen, für mehr Stabilität, Leistung oder Regeneration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#02263d;--lime:#b9fd33;--ink:light-dark(#2b3136,#e6edf2);--head:light-dark(#02263d,#ffffff);
+--bg:light-dark(#ffffff,#071c2b);--soft:light-dark(#eef0f2,#0d2a3f);--card:light-dark(#ffffff,#0f2f46);--line:light-dark(#dde2e6,#1d4560);--mut:light-dark(#5d6870,#9fb3c2);--acc:light-dark(#02263d,#b9fd33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;color:var(--head);text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,56px);color:#fff}
+h2{font-size:clamp(30px,5vw,44px)}
+h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--lime);color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:var(--head)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.proto{background:#ffe9a8;color:#3a2c00;font-size:13px;text-align:center;padding:6px 12px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Barlow Condensed";font-weight:700;font-size:26px;letter-spacing:.5px;text-decoration:none;color:#fff}
+.logo small{font-family:Inter;font-weight:500;font-size:12px;opacity:.75;margin-left:6px;letter-spacing:0}
+header nav{display:flex;gap:20px;font-size:14px}
+header nav a{text-decoration:none;opacity:.9}
+@media(max-width:700px){header nav a:not(:last-child){display:none}}
+.hero{background:var(--navy);color:#fff;padding:28px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding-top:18px}}
+.hero p.lead{font-size:18px;color:#cfe0ea;margin:14px 0 18px;max-width:34em}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#cfe0ea;padding:0;margin:0;list-style:none}
+.trust li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;max-width:440px}
+.cats div{text-align:center;font-size:12.5px;color:#cfe0ea}
+.cats .im{width:100%;aspect-ratio:1;border-radius:16px;margin-bottom:6px}
+@media(max-width:900px){.cats,.trust{display:none}.hero p.lead{font-size:16px;margin:10px 0 0}}
+.finder{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);min-height:480px}
+@media(max-width:600px){.finder{padding:18px 14px;border-radius:16px;min-height:0}}
+.bar{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut);margin-bottom:14px}
+.track{flex:1;height:6px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.back{background:none;border:0;color:var(--mut);padding:8px 4px;font-size:14px;min-height:44px}
+.q{font-family:"Barlow Condensed";font-weight:700;font-size:28px;line-height:1.1;color:var(--head);margin:0 0 4px}
+.qs{color:var(--mut);font-size:14px;margin:0 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts.two .opt:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:480px){.opts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.opt b{font-weight:600;color:var(--head);font-size:15px}
+.opt span{font-size:13px;color:var(--mut);line-height:1.35}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt svg{width:26px;height:26px;margin-bottom:4px;stroke:var(--head);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opts.three .opt{align-items:center;text-align:center;min-height:76px;justify-content:center}
+.im{position:relative;display:block;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.im .ph{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;font-family:"Barlow Condensed";font-weight:700;color:var(--navy);font-size:15px;line-height:1.1;background:linear-gradient(160deg,#eef0f2,#dfe7ec)}
+.im .ph i{display:block;overflow-wrap:anywhere;font-style:normal;font-family:Inter;font-weight:600;font-size:10.5px;color:#5d6870;margin-top:4px;text-transform:uppercase;letter-spacing:.4px}
+.res-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.res-top .im{width:120px;height:120px}
+@media(max-width:420px){.res-top{grid-template-columns:92px minmax(0,1fr)}.res-top .im{width:92px;height:92px}}
+.badge{display:inline-block;background:var(--lime);color:var(--navy);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.price{font-weight:700;color:var(--head);font-size:18px}
+.price small{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+.meta{font-size:13px;color:var(--mut);margin-top:4px}
+.why{margin:16px 0;padding:0;list-style:none;display:grid;gap:8px}
+.why li{padding-left:28px;position:relative;font-size:15px}
+.why li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:7px;border-left:2.5px solid var(--head);border-bottom:2.5px solid var(--head);transform:rotate(-45deg)}
+.when{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:12px 0}
+.when b{color:var(--head)}
+.flag{background:light-dark(#fff1f0,#3a1517);border:1px solid light-dark(#f3b9b3,#7a3330);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:12px 0}
+.info{background:light-dark(#fff8e1,#3a3112);border:1px solid light-dark(#f1dc9a,#6d5c22);border-radius:14px;padding:10px 14px;font-size:13.5px;margin:12px 0}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ctas .btn{flex:1 1 200px}
+.alt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px;text-decoration:none}
+.alt .im{width:56px;height:56px;flex:none;border-radius:10px}
+.alt .im .ph{font-size:10px}.alt .im .ph i{display:none}
+.alt small{display:block;color:var(--mut);font-size:12.5px}
+.alt b{color:var(--head)}
+.fine{font-size:12.5px;color:var(--mut);margin-top:14px}
+.link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+section.band{padding:56px 0}
+section.soft{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh p{margin:6px 0 0;color:var(--mut);max-width:44em}
+.occ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.occ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.occ{grid-template-columns:minmax(0,1fr)}}
+.occ div{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.occ h3{margin-bottom:6px}
+.occ p{margin:0;font-size:14.5px}
+.occ .big{font-family:"Barlow Condensed";font-weight:700;font-size:36px;line-height:1;color:var(--navy);background:var(--lime);display:inline-block;padding:2px 10px;border-radius:8px;margin-bottom:10px}
+.occ small{display:block;margin-top:8px;color:var(--mut);font-size:13px}
+.sports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sports{grid-template-columns:minmax(0,1fr)}}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sp p{font-size:14px;color:var(--mut);margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--soft);color:var(--head);text-decoration:none}
+.chip.main{background:var(--navy);color:#fff}
+.sp button{margin-top:10px;background:none;border:0;padding:6px 0;font-weight:600;color:var(--head);text-decoration:underline;min-height:44px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--head);font-weight:600;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.row article{flex:0 0 min(230px,70%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.row .im{width:100%;aspect-ratio:1;margin-bottom:6px}
+.row h3{font-size:19px}
+.row p{margin:0;font-size:13.5px;color:var(--mut)}
+.row .btn{margin-top:auto}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--head);font-size:18px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;color:var(--head);padding:14px 0;min-height:44px}
+details p{margin:0 0 16px}
+.faq{max-width:820px}
+footer{background:var(--navy);color:#cfe0ea;padding:30px 0;font-size:13.5px}
+footer a{color:#fff}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;display:none}
+@media(max-width:900px){.sticky.show{display:flex}}
+.sticky .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+<script type="application/ld+json" id="faqld">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Brauche ich eine Bandage nur bei einer Verletzung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Viele Sportlerinnen und Sportler tragen Bandagen vorbeugend bei Sprung- und Stop-and-go-Sportarten, für ein sicheres Gefühl im Gelenk oder beim Wiedereinstieg nach einer ausgeheilten Verletzung."}},
+{"@type":"Question","name":"Bandage, Kompressionssocke oder Compression Wear: Was ist der Unterschied?","acceptedAnswer":{"@type":"Answer","text":"Bandagen stabilisieren und führen ein bestimmtes Gelenk wie Knie, Sprunggelenk oder Ellenbogen. Kompressionssocken und Sleeves setzen an der Muskulatur von Wade, Oberschenkel oder Arm an, etwa für lange Einheiten oder die Regeneration. Compression Wear wie Tights und Shirts umschließt größere Muskelgruppen."}},
+{"@type":"Question","name":"Welche Bandage passt für Basketball, Volleyball oder Handball?","acceptedAnswer":{"@type":"Answer","text":"Bei vielen Sprüngen und Richtungswechseln ist das Sprunggelenk besonders gefordert: Der Sports Ankle Support stabilisiert gegen Umknicken. Fürs Knie passt der Sports Knee Support, bei Beschwerden unter der Kniescheibe der Sports Knee Strap."}},
+{"@type":"Question","name":"Trage ich Kompressionssocken beim Sport oder danach?","acceptedAnswer":{"@type":"Answer","text":"Beides ist möglich. Performance-Kompressionssocken wie die Run Performance Compression Socks sind für Training und Wettkampf gemacht. Die Sports Recovery Compression Socks ziehst du nach dem Sport an, etwa auf dem Heimweg oder auf Reisen."}},
+{"@type":"Question","name":"Welche Socken eignen sich zum Wandern?","acceptedAnswer":{"@type":"Answer","text":"Für lange Touren gibt es die Outdoor Merino Compression Socks mit Wadenkompression. Wer keine Kompression möchte, wählt die Outdoor Merino Mid Cut Socks mit Kompressionszone am Knöchel."}},
+{"@type":"Question","name":"Wie finde ich die richtige Größe?","acceptedAnswer":{"@type":"Answer","text":"Miss den Umfang an der Stelle, die auf der Produktseite angegeben ist, bei Socken zusätzlich die Schuhgröße, und wähle die Größe aus der Größentabelle."}}
+]}
+</script>
+</head>
+<body>
+<div class="proto">Prototyp, Stand 18.12.2026: Texte und Logik sind Entwurf und noch nicht von Produktmanagement und Regulatory freigegeben.</div>
+<header><div class="wrap">
+<a class="logo" href="https://www.bauerfeind-sports.de/">BAUERFEIND<small>Sports</small></a>
+<nav><a href="#sportarten">Sportarten</a><a href="#sortiment">Sortiment</a><a href="#faq">FAQ</a><a href="https://www.bauerfeind-sports.de/">Zum Shop</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<h1>Welcher Support passt zu deinem Sport?</h1>
+<p class="lead">Bandagen, Kompressionssocken und Compression Wear: Finde in 60 Sekunden, was zu deinem Sport, deinem Ziel und deinem Körper passt. Nicht nur nach Verletzungen.</p>
+<ul class="trust"><li>3 bis 5 kurze Fragen</li><li>Entwickelt mit Athleten</li><li>Schnelle Lieferung</li><li>Kostenlose Retoure</li></ul>
+<div class="cats" id="cats"></div>
+</div>
+<div class="finder" id="finder" aria-live="polite"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sh"><div><h2>Nicht nur bei Verletzungen</h2><p>Sechs Situationen, in denen Sportlerinnen und Sportler zu Bandage, Socke oder Tights greifen.</p></div></div>
+<div class="occ" id="occ"></div>
+</div></section>
+
+<section class="band soft" id="sportarten"><div class="wrap">
+<div class="sh"><div><h2>Was passt zu welchem Sport?</h2><p>Unsere Empfehlungen je Sportart. Dunkel markiert ist die häufigste Wahl.</p></div></div>
+<div class="sports" id="sports"></div>
+</div></section>
+
+<section class="band" id="sortiment"><div class="wrap">
+<div class="sh"><div><h2>Das ganze Sortiment</h2><p>Nach Kategorie, mit dem, wofür jedes Produkt gemacht ist.</p></div><div class="nav2"><button id="prev" aria-label="Zurück">‹</button><button id="next" aria-label="Weiter">›</button></div></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="row" id="row" tabindex="0"></div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="wrap faq">
+<h2 style="margin-bottom:14px">Häufige Fragen</h2>
+<div id="faqs"></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Der Produktfinder gibt eine Orientierung bei der Produktauswahl und ersetzt keine ärztliche Beratung. Bei starken, anhaltenden oder plötzlich auftretenden Schmerzen, Schwellungen oder nach einem Unfall lass dich bitte ärztlich untersuchen.</p>
+<p>Preise: UVP laut <a href="https://www.bauerfeind-sports.de/">bauerfeind-sports.de</a>, Stand 18.12.2026. Verfügbarkeit von Größen, Farben und Damen-/Herrenmodellen kann sich ändern.</p>
+</div></footer>
+<div class="sticky" id="sticky"><a class="btn" href="#finder">Finder starten</a></div>
+
+<script src="img.js"></script>
+<script>
+{
+const SHOP='https://www.bauerfeind-sports.de';
+const UTM='utm_source=produktfinder&utm_medium=landingpage&utm_campaign=finder';
+const I=window.IMG||{};
+// Produkte: n Name, p UVP, u PDP-Pfad, i Bildpfad (Shop), k Art, t Kurzbeschreibung, w Wofür, g Modell, h Hinweis
+const P={
+SKS:{n:'Sports Knee Support',p:84.9,u:'/kniebandage-sports-knee-support/',k:'Kniebandage',t:'Stabil mit Pelotte',w:'Stabilisiert und entlastet das Knie, aktiviert die Muskulatur.'},
+SCKS:{n:'Sports Compression Knee Support',p:44.9,u:'/knee-sleeve-sports-compression-knee-support/',k:'Kniebandage',t:'Leicht, volle Bewegungsfreiheit',w:'Moderate Kompression für ein besseres Gefühl im Knie.'},
+SKStrap:{n:'Sports Knee Strap',p:49.9,u:'/patellaband-bandage-sports-knee-strap/',k:'Knie-Strap',t:'Gezielt unter der Kniescheibe',w:'Entlastet gezielt den Ansatz der Patellasehne.'},
+OKS:{n:'Outdoor Knee Support',p:99.9,u:'/kniebandage-wandern-outdoor-knee-support/',k:'Kniebandage',t:'Stabil im Gelände',w:'Stabilität beim Auf- und Abstieg auf unebenem Terrain.'},
+OCKS:{n:'Outdoor Compression Knee Support',p:49.9,u:'/knee-sleeve-merino-outdoor-compression-knee-support/',k:'Kniebandage',t:'Leicht, mit Merino',w:'Moderate Stabilität im Gelände, weniger Ermüdung.'},
+SAS:{n:'Sports Ankle Support',p:69.9,u:'/sprunggelenkbandage-sports-ankle-support/',i:'/media/8b/4c/b8/1688562229/ankle-support-m-f-rivera.jpg',k:'Sprunggelenkbandage',t:'Stabil mit Gurt',w:'Stabilisiert gegen Umknicken und Verdrehen.'},
+SASD:{n:'Sports Ankle Support Dynamic',p:49.9,u:'/fussbandage-sprunggelenk-sports-ankle-support-dynamic/',i:'/media/2e/98/2c/1683012285/ankle-support-dynamic-m-f-rivera.jpg',k:'Sprunggelenkbandage',t:'Dynamisch für lange Einheiten',w:'Stabilisiert das Sprunggelenk und beugt Überlastung vor.'},
+SCAS:{n:'Sports Compression Ankle Support',p:39.9,u:'/knoechelbandage-sports-compression-ankle-support/',i:'/media/b9/04/32/1689779351/compression-ankle-support-m-f-navy.jpg',k:'Sprunggelenkbandage',t:'Leicht und nahtlos',w:'Kompression für eine bessere Wahrnehmung im Sprunggelenk.'},
+OAS:{n:'Outdoor Ankle Support',p:54.9,u:'/sprunggelenkbandage-wandern-outdoor-ankle-support/',i:'/media/c6/0c/c9/1716299064/ankle-outdoor-support-lifestyle-.jpg',k:'Sprunggelenkbandage',t:'Stabil im Gelände, Merino',w:'Stabilisiert und entlastet das Sprunggelenk in felsigem Gelände.',h:'Größe L zeitweise nicht verfügbar.'},
+OCAS:{n:'Outdoor Compression Ankle Support',p:44.9,u:'/sprunggelenkbandage-wandern-outdoor-compression-ankle-support/',i:'/media/fd/8f/05/1769030656/Outdoor-Compression-Ankle-Support-m-f-sandstone.jpg',k:'Sprunggelenkbandage',t:'Leicht, Merino',w:'Moderate Kompression für mehr Stabilität auf Trails.'},
+SAchS:{n:'Sports Achilles Support',p:69.9,u:'/bandage-achillessehne-sports-achilles-support/',i:'/media/c1/0b/86/1682694026/achilles-support-m-b-rivera.jpg',k:'Achillessehnenbandage',t:'Mit Achilles-Pad',w:'Unterstützt Sprunggelenk und Achillessehne, wirkt leichten Beschwerden entgegen.'},
+SES:{n:'Sports Elbow Support',p:69.9,u:'/ellenbogenbandage-sports-elbow-support/',i:'/media/8f/ea/08/1683029386/elbow-support-m-f-rivera.jpg',k:'Ellenbogenbandage',t:'Stabil mit Pelotten',w:'Beugt Überlastung vor, für Wurf- und Schlagbewegungen.'},
+SCES:{n:'Sports Compression Elbow Support',p:39.9,u:'/ellenbogen-kompressionsbandage-sports-compression-elbow-support/',i:'/media/d1/b8/ae/1689844278/compression-elbow-support-m-f-navy.jpg',k:'Ellenbogenbandage',t:'Leicht und nahtlos',w:'Kompression für eine bessere Gelenkwahrnehmung.'},
+SEStrap:{n:'Sports Elbow Strap',p:49.9,u:'/tennisarm-bandage-sports-elbow-strap/',i:'/media/74/60/69/1789553086/sports_elbow_strap-black-full_1.jpg',k:'Ellenbogen-Strap',t:'Gezielt am Unterarm',w:'Gezielte Entlastung bei Tennis- oder Golferellenbogen.'},
+OCES:{n:'Outdoor Compression Elbow Support',p:44.9,u:'/ellenbogenbandage-wandern-outdoor-compression-elbow-support/',i:'/media/52/ab/d3/1769030678/outdoor-compression-elbow-support-m-f-sandstone.jpg',k:'Ellenbogenbandage',t:'Leicht, Merino',w:'Stabilität und Entlastung bei Stockeinsatz und Felsgriffen.'},
+SWS:{n:'Sports Wrist Strap',p:37.9,u:'/handgelenkbandage-sports-wrist-strap/',i:'/media/e9/5a/b5/1683040118/wrist-strap-m-f-rivera2.jpg',k:'Handgelenk-Strap',t:'Druck regulierbar',w:'Stabilisiert das Handgelenk bei Schlag- und Stützbelastung.'},
+SBS:{n:'Sports Back Support',p:129.9,u:'/rueckenbandage-sports-back-support/',i:'/media/64/86/40/1683012743/back-support-m-f-rivera.jpg',k:'Rückenbandage',t:'Mit Pelotte',w:'Unterstützt die Körpermitte und eine aufrechte Haltung.'},
+'SCS-LL':{n:'Sports Compression Sleeves Lower Leg',p:39.9,u:'/wadenbandage-sports-compression-sleeves-lower-leg/',i:'/media/30/88/63/1683028379/lower-leg-sleeve-m-f-rivera.jpg',k:'Waden-Sleeves (Paar)',t:'Mit deinen eigenen Socken',w:'Kompression der Wade für lange Einheiten und Regeneration.'},
+'SCS-UL':{n:'Sports Compression Sleeves Upper Leg',p:49.9,u:'/oberschenkelbandage-sports-compression-sleeves-upper-leg/',i:'/media/53/49/6f/1683028828/upper-leg-sleeve-m-f-black.jpg',k:'Oberschenkel-Sleeves (Paar)',t:'Für Quadrizeps und Beinbeuger',w:'Kompression der Oberschenkelmuskulatur bei schnellen Antritten.'},
+'SCS-Arm':{n:'Sports Compression Sleeves Arm',p:44.9,u:'/arm-sleeve-sports-compression-sleeves-arm/',i:'/media/26/ae/66/1683021798/arm-sleeve-m-r-rivera.jpg',k:'Arm-Sleeves (Paar)',t:'Für Wurf- und Schlagarm',w:'Kompression der Armmuskulatur, wirkt Ermüdung entgegen.'},
+'RP-Sleeves':{n:'Run Performance Compression Sleeves',p:29.9,u:'/kompressions-sleeves-running-run-performance-compression-sleeves/',i:'/media/dd/0b/e9/1755005704/run-performance-Compression-sleeves-m-f-red-I.jpg',k:'Waden-Sleeves (Paar)',t:'Fürs Laufen',w:'Gezielte Kompression für weniger Ermüdung in der Wade.',g:'Aktuell nur Damenmodell im Shop.'},
+'RP-CS':{n:'Run Performance Compression Socks',p:44.9,u:'/laufsocken-kompression-run-performance-compression-socks/',i:'/media/b0/ba/63/1755006659/run-performance-compression-socks-m-f-white-II.jpg',k:'Kompressionssocke',t:'Fürs Laufen, mit 3D-Dots',w:'Gezielte Kompression der Wade für lange und intensive Läufe.',g:'Aktuell nur Damenmodell im Shop.'},
+'RU-CS':{n:'Run Ultralight Compression Socks',p:49.9,u:'/ultraleichte-laufsocken-kompression-run-ultralight-compression-socks/',i:'/media/28/11/05/1683106631/run-ultralight-compression-socks-m-r-black.jpg',k:'Kompressionssocke',t:'Ultraleicht, für warme Tage',w:'Hält die Wade länger frisch, stützt Sprunggelenk und Fußgewölbe.',g:'Aktuell nur Damenmodell im Shop.'},
+'TR-CS':{n:'Trail Run Compression Socks',p:49.9,u:'/trailrunning-socken-trail-run-compression-socks/',i:'/media/c2/56/7c/1689863132/trail-run-compression-socks-m-r-peach.jpg',k:'Kompressionssocke',t:'Für Trails und steile Abstiege',w:'Wadenkompression und mehr Stabilitätsgefühl im Sprunggelenk.',h:'Laut Shop weitgehend ausverkauft.'},
+'OM-CS':{n:'Outdoor Merino Compression Socks',p:49.9,u:'/wandersocken-kompression-outdoor-merino-compression-socks/',i:'/media/10/58/a3/1695892540/outdoor-merino-compression-socks-m-r-skyblue.jpg',k:'Kompressionssocke',t:'Für lange Touren, Merino',w:'Waden ermüden langsamer, trockene Füße im Wanderschuh.',g:'Aktuell nur Damenmodell im Shop.'},
+'SR-CS':{n:'Sports Recovery Compression Socks',p:39.9,u:'/regeneration-sports-recovery-compression-socks/',i:'/media/2e/33/93/1683040197/recovery-socks-m-r-black.jpg',k:'Recovery-Socke',t:'Für nach dem Sport',w:'Für die Zeit nach dem Training, gegen das Gefühl schwerer Beine.'},
+'SA-CS':{n:'Ski Alpine Compression Socks',p:49.9,u:'/skisocken-merinowolle-ski-alpine-compression-socks/',i:'/media/1e/74/f8/1701786355/ski-alpin-socks-m-r-beige.jpg',k:'Skisocke',t:'Komfort und warm, Merino',w:'Wadenkompression und Druckentlastung im Skischuh.',g:'Aktuell nur Damenmodell im Shop.'},
+'SP-CS':{n:'Ski Performance Compression Socks',p:49.9,u:'/skisocken-kompression-ski-performance-compression-socks/',i:'/media/83/18/45/1756811390/ski-performance-socks-m-r-anthrazit.jpg',k:'Skisocke',t:'Sportlich auf der Piste',w:'Zonenkompression der Wade für schnelle Richtungswechsel.',g:'Aktuell nur Herrenmodell im Shop.'},
+'ST-CS':{n:'Ski Touring Compression Socks',p:49.9,u:'/atmungsaktive-skisocken-ski-touring-compression-socks/',i:'/media/d2/50/3f/1701788307/ski-touring-socks-m-r-blue.jpg',k:'Skisocke',t:'Für Aufstieg und Abfahrt',w:'Wadenkompression, warme und trockene Füße auf Tour.',g:'Aktuell nur Herrenmodell im Shop.'},
+'RP-Mid':{n:'Run Performance Mid Cut Socks',p:22.9,u:'/laufsocken-run-performance-mid-cut-socks/',i:'/media/ed/23/da/1755005351/run-performance-midcut-socks-d-infinity-zone-r-green-I.jpg',k:'Laufsocke',t:'Mehr Polster und Halt',w:'Stabilisiert Mittelfuß und Sprunggelenk, weniger Druck auf Sohle und Ferse.',g:'Aktuell nur Herrenmodell im Shop.'},
+'RP-Low':{n:'Run Performance Low Cut Socks',p:19.9,u:'/sneaker-socken-run-performance-low-cut-socks/',i:'/media/8e/9d/89/1755005035/run-performance-lowcut-socks-m-r-black-I.jpg',k:'Laufsocke',t:'Kurz, mit Fußgewölbe-Support',w:'Unterstützt das Fußgewölbe, weniger Druck auf Sohle und Ferse.',g:'Aktuell nur Damenmodell im Shop.'},
+'RU-Mid':{n:'Run Ultralight Mid Cut Socks',p:24.9,u:'/leichte-laufsocken-run-ultralight-mid-cut-socks/',i:'/media/80/06/6b/1683106927/run-ultralight-mid-cut-socks-m-r-white.jpg',k:'Laufsocke',t:'Ultraleicht, entlastet die Achillessehne',w:'Stabilisiert Mittelfuß und Sprunggelenk bei minimalem Gewicht.',g:'Aktuell nur Damenmodell im Shop.'},
+'RU-Low':{n:'Run Ultralight Low Cut Socks',p:19.9,u:'/sneaker-socken-run-ultralight-low-cut-socks/',i:'/media/84/7b/99/1689675416/run-ultralight-lowcut-socks-m-r-lemonyellow.jpg',k:'Laufsocke',t:'Ultraleicht und kurz',w:'Gezielte Entlastung für das Fußgewölbe.',g:'Aktuell nur Damenmodell im Shop.'},
+'TR-Mid':{n:'Trail Run Mid Cut Socks',p:24.9,u:'/trailrunning-socken-trail-run-mid-cut-socks/',i:'/media/2f/a0/c7/1718032680/trail-run-midcut-socks-m-r-grey.jpg',k:'Laufsocke',t:'Für Trails, bergab',w:'Mehr Stabilitätsgefühl im Sprunggelenk im Gelände.',g:'Aktuell nur Damenmodell im Shop.'},
+'OM-Mid':{n:'Outdoor Merino Mid Cut Socks',p:24.9,u:'/wandersocken-outdoor-merino-mid-cut-socks/',i:'/media/98/07/00/1697118175/outdoor-merino-midcut-socks-m-r-mossgreen.jpg',k:'Wandersocke',t:'Merino, ohne Wadenkompression',w:'Kompressionszone am Knöchel, weniger Druck an der Achillessehne im Wanderschuh.',g:'Aktuell nur Herrenmodell im Shop.'},
+'RP-Ins':{n:'Run Performance Insoles',p:49.9,u:'/sporteinlagen-run-performance-insoles/',i:'/media/f0/e6/4f/1683039637/run-performance-insoles-m-l.jpg',k:'Sporteinlage (Paar)',t:'Dämpfung und Abrollen',w:'Mehr Komfort beim Laufen, unterstützt die natürliche Abrollbewegung.'},
+'Tights-LW':{n:'Sports Compression Tights Long Women',p:119.9,u:'/sport-leggings-damen-high-waist-sports-compression-tights-long-women/',i:'/media/76/0e/72/1720015691/bfsports_compression_wb11094_1000x1000px%20grey_square5.jpg',k:'Compression Tights',t:'Lang, High Waist',w:'Kompression für Oberschenkel und Waden, mit 3D Power Dots.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'Tights-LM':{n:'Sports Compression Tights Long Men',p:119.9,u:'/tights-herren-sports-compression-tights-long-men/',i:'/media/11/e2/ff/1721822266/bfsports-sports-compression-tights-long-men-anthrazit-11564-1000x1000-grey_square20.jpg',k:'Compression Tights',t:'Lang',w:'Kompression für Oberschenkel und Waden, mit 3D Power Dots.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'Tights-SW':{n:'Sports Compression Tights Short Women',p:99.9,u:'/sport-tights-high-waist-sports-compression-tights-short-women/',i:'/media/0c/36/c6/1720015694/bfsports_compression_wb21771_1000x1000px%20grey-square11.jpg',k:'Compression Tights',t:'Kurz, High Waist',w:'Gezielte Kompression der Oberschenkelmuskulatur.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'Tights-SM':{n:'Sports Compression Tights Short Men',p:99.9,u:'/maenner-leggings-sport-sports-compression-tights-short-men/',i:'/media/73/3c/ae/1720079898/bfsports_compression_mb20615_1000x1000px%20grey_square2.jpg',k:'Compression Tights',t:'Kurz',w:'Gezielte Kompression der Oberschenkelmuskulatur.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'Shirt-SS-W':{n:'Sports Compression Shirt Short Sleeve Women',p:99.9,u:'/sportshirt-damen-sports-compression-shirt-short-sleeve-women/',i:'/media/67/c8/d1/1720015694/compression-wear-mint-fitness-lifestyle-short-X.jpg',k:'Compression Shirt',t:'Kurzarm',w:'Kompression für Oberkörper und Arme, mit 3D Power Dots.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'Shirt-SS-M':{n:'Sports Compression Shirt Short Sleeve Men',p:99.9,u:'/trainingsshirt-herren-sports-compression-shirt-short-sleeve-men/',i:'/media/55/44/de/1720015691/compression-wear-grey-fitness-lifestyle-short-II.jpg',k:'Compression Shirt',t:'Kurzarm',w:'Kompression für Oberkörper und Arme, mit 3D Power Dots.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'LS-W':{n:'Sports Compression Long Sleeve Women',p:119.9,u:'/sport-langarmshirt-damen-sports-compression-long-sleeve-women/',i:'/media/37/5b/c2/1720015689/compression-wear-mint-fitness-lifestyle-long-X.jpg',k:'Compression Longsleeve',t:'Langarm',w:'Kompression für Oberkörper und Arme, mit 3D Power Dots.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'},
+'LS-M':{n:'Sports Compression Long Sleeve Men',p:119.9,u:'/longsleeve-herren-sports-compression-long-sleeve-men/',i:'/media/fb/bb/1a/1731414959/bfsports-sports-compression-shirt-long-sleeve-men-silvergrey-11437-1000x1000-grey-II.jpg',k:'Compression Longsleeve',t:'Langarm',w:'Gezielte Stimulation der Armmuskulatur, mit 3D Power Dots.',h:'Laut Shop gerade ausverkauft, Nachschub angekündigt.'}
+};
+const CATS=[['Bandagen und Straps',['SKS','SCKS','SKStrap','OKS','OCKS','SAS','SASD','SCAS','OAS','OCAS','SAchS','SES','SCES','SEStrap','OCES','SWS','SBS']],
+['Kompressionssocken und Sleeves',['RP-CS','RU-CS','TR-CS','OM-CS','SR-CS','SA-CS','SP-CS','ST-CS','SCS-LL','RP-Sleeves','SCS-UL','SCS-Arm']],
+['Laufsocken und Einlagen',['RP-Mid','RP-Low','RU-Mid','RU-Low','TR-Mid','OM-Mid','RP-Ins']],
+['Compression Wear',['Tights-LW','Tights-LM','Tights-SW','Tights-SM','Shirt-SS-W','Shirt-SS-M','LS-W','LS-M']]];
+const ic={
+prevent:'<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/>',
+stable:'<path d="M4 20h16M7 20V10M17 20V10M4 10l8-6 8 6"/>',
+pain:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/>',
+back:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/>',
+perf:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+rec:'<path d="M20 15a8 8 0 1 1-9-11 6 6 0 0 0 9 11z"/>'};
+const OCC=[
+['vorbeugen','Vorbeugen','Viele Sprünge, Landungen, Richtungswechsel','prevent','Für Sprung- und Stop-and-go-Sport, bevor etwas zwickt.','Bandagen für Knie und Sprunggelenk'],
+['stabil','Sicheres Gefühl','Ein Gelenk fühlt sich manchmal wackelig an','stable','Spürbare Führung, damit du dich auf deinen Sport konzentrierst.','Bandagen mit Pelotte oder Gurt'],
+['beschwerden','Beschwerden beim Sport','Es zieht oder drückt bei Belastung','pain','Entlastung bei typischen Überlastungsbeschwerden.','Straps und Bandagen'],
+['comeback','Wiedereinstieg','Zurück nach Pause oder ausgeheilter Verletzung','back','Stabilität für die ersten Einheiten zurück im Training.','Stabile Bandagen'],
+['leistung','Leistung und Ausdauer','Länger durchhalten, weniger ermüden','perf','Für lange Läufe, Touren und harte Einheiten.','Kompressionssocken, Sleeves, Tights'],
+['regeneration','Regeneration','Nach dem Sport schneller wieder fit fühlen','rec','Für die Zeit nach dem Training, auf dem Heimweg oder auf Reisen.','Recovery-Socken und Compression Wear']];
+const SP=[['laufen','Laufen','run'],['trail','Trailrunning','trail'],['wandern','Wandern und Bergsport','out'],['basketball','Basketball','jump'],['volleyball','Volleyball','jump'],['handball','Handball','jump'],['fussball','Fußball','stop'],['racket','Tennis und Padel','racket'],['ski','Ski und Skitour','ski'],['fitness','Fitness und Kraft','gym'],['rad','Radsport','rad'],['andere','Anderer Sport','gym']];
+const RG=[['knie','Knie'],['sprung','Sprunggelenk'],['achilles','Achillessehne'],['fuss','Füße'],['wade','Waden'],['ober','Oberschenkel'],['ellbogen','Ellenbogen'],['hand','Handgelenk'],['ruecken','Rücken'],['oberk','Oberkörper und Arme'],['body','Ganzer Körper'],['egal','Weiß ich nicht']];
+// Folgefrage je Region: [Frage, Unterzeile, Optionen]
+const Q3={
+knie:['Wie viel Support willst du spüren?','Kein Richtig oder Falsch.',[['leicht','Leicht und kaum spürbar','Volle Bewegungsfreiheit'],['stabil','Spürbar stabil','Mehr Führung und Halt'],['gezielt','Gezielt unter der Kniescheibe','Schmaler Strap statt Bandage'],['egal','Weiß ich nicht','Empfiehl mir etwas']]],
+sprung:['Wie viel Support willst du spüren?','Kein Richtig oder Falsch.',[['leicht','Leicht und nahtlos','Kaum spürbar im Schuh'],['stabil','Spürbar stabil','Mit Gurt gegen Umknicken'],['dynamisch','Dynamisch für lange Einheiten','Halt ohne Einschränkung'],['egal','Weiß ich nicht','Empfiehl mir etwas']]],
+ellbogen:['Wie viel Support willst du spüren?','Kein Richtig oder Falsch.',[['leicht','Leicht und nahtlos','Volle Bewegungsfreiheit'],['stabil','Spürbar stabil','Mit Pelotten'],['gezielt','Gezielt am Unterarm','Strap, z. B. bei Tennisarm'],['egal','Weiß ich nicht','Empfiehl mir etwas']]],
+wade:['Socke oder Sleeve?','Beides bringt Kompression an die Wade.',[['socke','Kompressionssocke','Alles in einem'],['sleeve','Sleeve','Mit deinen eigenen Socken'],['egal','Weiß ich nicht','Empfiehl mir etwas']]],
+fuss:['Was ist dir am wichtigsten?','Für Füße und Fußgewölbe.',[['leicht','Möglichst leicht','Ultraleichte Socke'],['polster','Mehr Polster und Halt','Mittelfuß und Ferse'],['einlage','Dämpfung im Schuh','Sporteinlage'],['egal','Weiß ich nicht','Empfiehl mir etwas']]],
+oberk:['Was suchst du?','Compression Wear oder Sleeves.',[['shirt','Shirt kurzarm',''],['long','Longsleeve',''],['arm','Nur Arm-Sleeves','Unisex, im Paar']]],
+body:['Was suchst du?','Compression Wear für große Muskelgruppen.',[['tl','Tights lang','Oberschenkel und Waden'],['ts','Tights kurz','Oberschenkel'],['shirt','Shirt kurzarm','Oberkörper'],['long','Longsleeve','Oberkörper und Arme']]],
+ski:['Wie fährst du?','Für Wade und Fuß im Skischuh.',[['sport','Sportlich auf der Piste','Carven, schnelle Schwünge'],['warm','Komfortabel und warm','Lange Pistentage'],['tour','Skitour','Aufstieg und Abfahrt']]]};
+const GQ=['Für wen?','Tights und Shirts gibt es in eigenen Schnitten.',[['w','Damen',''],['m','Herren','']]];
+const BQ={
+knie:[['vorne','Vorne unter der Kniescheibe','Oft bei Sprüngen, Treppen, bergab'],['rund','Rund ums Knie oder innen','Bei längerer Belastung, z. B. Laufen'],['bergab','Vor allem beim Bergabgehen','Wandern, lange Abstiege'],['dauer','Auch im Alltag oder in Ruhe','Oder Arthrose bzw. Instabilität bekannt'],['akut','Plötzlich, nach Sturz oder Verdrehen','Mit Schwellung oder Blockade']],
+sprung:[['instabil','Ich knicke leicht um','Das Gelenk fühlt sich unsicher an'],['last','Bei langen oder intensiven Einheiten','Überlastungsgefühl'],['hinten','Hinten an der Ferse','Achillessehne'],['akut','Gerade umgeknickt','Starke Schwellung, Auftreten fällt schwer']],
+any:[['last','Bei Belastung im Sport','Leicht bis mittel, geht nach dem Sport zurück'],['dauer','Auch im Alltag oder in Ruhe','Oder seit vielen Wochen'],['akut','Plötzlich, nach Sturz oder Unfall','Mit Schwellung, Taubheit oder Blockade']]};
+const WHEN={run:'Zum Aufwärmen anziehen und während des Laufs tragen, danach ausziehen.',trail:'Auf Trails und bei langen Abstiegen tragen, wenn die Gelenke am meisten arbeiten.',out:'Vor allem auf langen Touren und bei Abstiegen tragen.',jump:'In Training und Spiel tragen, ab dem Aufwärmen. Gerade Sprung- und Landetraining ist der richtige Moment.',stop:'In Training und Spiel tragen, sobald schnelle Antritte und Richtungswechsel dazukommen.',racket:'In Training und Match tragen, ab dem Einspielen.',ski:'Auf der Piste tragen, besonders an langen Skitagen.',gym:'Bei Einheiten mit hoher Gelenkbelastung tragen, etwa schweren Sätzen oder intensiven Intervallen.',rad:'Auf langen Ausfahrten und harten Einheiten tragen.'};
+const WHENK={sock:'Im Training und Wettkampf tragen, besonders bei langen Einheiten. Morgens anziehen, wenn die Beine noch nicht geschwollen sind.',recovery:'Direkt nach dem Training anziehen und ein paar Stunden tragen, zum Beispiel auf dem Heimweg oder auf Reisen.',ski:'Den ganzen Skitag im Skischuh tragen, ohne zweite Socke darüber.',run:'In jedem Lauf tragen, auf Straße und Trail.',insole:'Statt der Original-Einlage in deinem Laufschuh, bei jedem Lauf.',wear:'Im Training und Wettkampf direkt auf der Haut tragen, zur Regeneration auch danach.',sleeve:'Im Training und Wettkampf tragen, zur Regeneration auch danach.'};
+const S={step:0,a:null,s:null,r:null,q:null,g:null,b:null,pre:false};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const sp=()=>SP.find(x=>x[0]===S.s)||['andere','deinen Sport','gym'];
+const grp=()=>sp()[2];
+const outd=()=>['out','trail'].includes(grp());
+const track=(e,d)=>{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},d))};
+function im(k){const p=P[k];const ph=`<span class="ph">${esc(p.n.replace(/^(Sports|Run|Outdoor|Trail Run|Ski) /,''))}<i>${esc(p.k)}</i></span>`;
+ const src=I[k]||(p.i?SHOP+p.i:'');return `<span class="im">${ph}${src?`<img src="${src}" alt="${esc(p.n)}" loading="lazy" onerror="this.remove()">`:''}</span>`}
+// effektive Region: bei "Weiß ich nicht" aus Sport und Anlass ableiten
+function region(){
+ if(S.r&&S.r!=='egal')return S.r;
+ const g=grp(),a=S.a;
+ if(a==='regeneration')return 'wade';
+ if(a==='leistung')return g==='gym'?'body':(g==='racket'?'oberk':'wade');
+ if(g==='ski')return 'wade';
+ if(g==='racket')return a==='beschwerden'?'ellbogen':'sprung';
+ if((g==='jump'||g==='stop')&&(a==='vorbeugen'||a==='stabil'))return 'sprung';
+ if(g==='gym'&&a!=='comeback')return 'knie';
+ return 'knie';
+}
+function q3key(){const r=region();if(r==='wade'&&grp()==='ski')return S.a==='regeneration'?null:'ski';if(r==='fuss'&&grp()==='ski')return 'ski';if(r==='wade'&&S.a==='regeneration')return null;return Q3[r]?r:null}
+function needG(){const r=region();if(r==='body')return true;if(r==='oberk')return S.q!=='arm';if(r==='ober')return false;return false}
+function flow(){const f=['a','s','r'];if(q3key())f.push('q');if(needG())f.push('g');if(S.a==='beschwerden'&&['knie','sprung','achilles','ellbogen','hand','ruecken','fuss','ober','wade'].includes(region()))f.push('b');return f}
+
+function rec(){
+ const g=grp(),o=outd(),a=S.a,r=region(),q=S.q,b=S.b,name=sp()[1],why=[];let m,alt,flag='',note='',auto=S.r==='egal'||!S.r;
+ const done=()=>({m,alt,why,flag,note,r,auto});
+ if(b==='akut'){flag='Plötzliche Schmerzen nach einem Sturz, Umknicken oder Unfall, mit Schwellung, Taubheit oder Blockade, lässt du bitte zuerst ärztlich abklären. Eine Bandage kann danach beim Wiedereinstieg helfen.';}
+ if(b==='dauer'&&r!=='knie')note='Bei Beschwerden auch im Alltag, in Ruhe oder über viele Wochen sprich bitte mit deiner Ärztin oder deinem Arzt. Für den Alltag gibt es medizinische Bandagen von Bauerfeind im Sanitätshaus.';
+ if(a==='comeback')note='Wieder einsteigen nach einer Verletzung: am besten erst nach ärztlicher Freigabe.';
+ if(r==='knie'){
+  if(b==='dauer'){note='Bei Beschwerden auch im Alltag, bekannter Arthrose oder Instabilität ist eine medizinische Kniebandage wie die GenuTrain im Sanitätshaus die passende Adresse. Sprich am besten vorher mit deiner Ärztin oder deinem Arzt.';m=o?'OKS':'SKS';alt=o?'OCKS':'SCKS';why.push('Für den Sport: spürbare Stabilität und Entlastung');return done()}
+  if(b==='vorne'||q==='gezielt'){m='SKStrap';alt=o?'OKS':'SKS';why.push('Das Patella-Pad entlastet gezielt den Ansatz der Patellasehne unter der Kniescheibe','Schmal und leicht, stört bei Sprüngen und Antritten kaum');return done()}
+  if(b==='bergab'){m=q==='leicht'?'OCKS':'OKS';alt=m==='OKS'?'OCKS':'OKS';why.push('Stabilität beim Auf- und Abstieg','Für unebenes Terrain gemacht');return done()}
+  const light=q==='leicht'||(q!=='stabil'&&(a==='leistung'||a==='regeneration'||(a==='vorbeugen'&&['run','gym','rad','out','trail'].includes(g))));
+  m=o?(light?'OCKS':'OKS'):(light?'SCKS':'SKS');alt={SKS:'SCKS',SCKS:'SKS',OKS:'OCKS',OCKS:'OKS'}[m];
+  if(b==='rund')why.push('Die Pelotte stabilisiert und entlastet bei Belastung');
+  if(a==='comeback'&&!light)why.push('Spürbare Führung für die ersten Einheiten nach der Pause');
+  if(a==='vorbeugen')why.push(['jump','stop'].includes(g)?'Stabilisiert bei Sprüngen, Landungen und Richtungswechseln':'Besseres Gefühl für dein Knie bei jeder Bewegung');
+  if(a==='stabil')why.push('Mehr Sicherheitsgefühl, wenn das Knie wackelig wirkt');
+  why.push(P[m].w,'Passt zu '+name);return done()}
+ if(r==='sprung'){
+  if(b==='hinten'){m='SAchS';alt=g==='run'?'RU-Mid':'SASD';why.push('Das Achilles-Pad wirkt leichten Beschwerden an der Achillessehne entgegen');return done()}
+  if(b==='last'||q==='dynamisch'){m='SASD';alt='SAS';why.push('Für lange und intensive Einheiten, ohne die Beweglichkeit einzuschränken',P[m].w);return done()}
+  const stab=q==='stabil'||b==='instabil'||b==='akut'||(q!=='leicht'&&(['jump','stop','racket'].includes(g)&&a!=='leistung'||a==='comeback'||a==='stabil'));
+  if(o){m=stab?'OAS':'OCAS';alt=stab?'OCAS':'OAS'}else if(stab){m='SAS';alt='SCAS'}else{m=(q==='leicht'||a==='leistung'||!['run','gym','rad'].includes(g))?'SCAS':'SASD';alt=m==='SCAS'?'SAS':'SCAS'}
+  if(auto&&['jump','stop','racket'].includes(g))why.push('Bei '+name+' ist Umknicken eine der häufigsten Verletzungen, deshalb lohnt der Blick aufs Sprunggelenk');
+  why.push(P[m].w,'Passt zu '+name);return done()}
+ if(r==='achilles'){m='SAchS';alt=g==='run'?'RU-Mid':(o?'OM-Mid':'SASD');why.push(P[m].w,'Für lange, intensive Einheiten');return done()}
+ if(r==='ellbogen'){
+  if(q==='gezielt'||b){m='SEStrap';alt=o?'OCES':'SES';why.push('Gezielte Entlastung bei Tennis- oder Golferellenbogen','Schmal, stört beim Schlag kaum');return done()}
+  m=q==='stabil'?'SES':(o?'OCES':(q==='leicht'?'SCES':(a==='stabil'||a==='comeback'?'SES':'SCES')));alt=m==='SES'?(o?'OCES':'SCES'):'SES';why.push(P[m].w,'Passt zu '+name);return done()}
+ if(r==='hand'){m='SWS';alt=null;why.push(P[m].w,'Den Druck stellst du selbst ein, je nach Einheit');return done()}
+ if(r==='ruecken'){m='SBS';alt=null;why.push(P[m].w,'Maximale Bewegungsfreiheit trotz Halt');if(b)note=(note?note+' ':'')+'Strahlen Rückenschmerzen ins Bein aus oder kommen Taubheit oder Kribbeln dazu, lass das bitte ärztlich abklären.';return done()}
+ if(r==='ober'){m='SCS-UL';alt=null;why.push(P[m].w,'Unisex, im Paar');return done()}
+ if(r==='oberk'){
+  if(q==='arm'){m='SCS-Arm';alt=null;why.push(P[m].w,'Unisex, im Paar');return done()}
+  const sx=S.g==='m'?'M':'W';m=(q==='long'?'LS-':'Shirt-SS-')+sx;alt=(q==='long'?'Shirt-SS-':'LS-')+sx;why.push(P[m].w,a==='regeneration'?'Auch nach dem Training angenehm':'Für Training und Wettkampf');return done()}
+ if(r==='body'){
+  const sx=S.g==='m'?'M':'W';m={tl:'Tights-L',ts:'Tights-S',shirt:'Shirt-SS-',long:'LS-'}[q||'tl']+sx;alt=(q==='tl'||!q?'Tights-S':'Tights-L')+sx;why.push(P[m].w,a==='regeneration'?'Auch nach dem Training angenehm':'Für Training und Wettkampf');return done()}
+ if(r==='fuss'){
+  if(g==='ski'){m=q==='warm'?'SA-CS':(q==='tour'?'ST-CS':'SP-CS');alt=m==='SP-CS'?'SA-CS':'SP-CS';why.push(P[m].w);return done()}
+  if(q==='einlage'){m='RP-Ins';alt=g==='trail'?'TR-Mid':'RP-Mid';why.push(P[m].w,'Passt in die meisten Laufschuhe');return done()}
+  if(g==='trail'){m='TR-Mid';alt='RP-Ins';why.push(P[m].w);return done()}
+  if(g==='out'){m='OM-Mid';alt='OM-CS';why.push(P[m].w,'Merino hält die Füße trocken');return done()}
+  m=q==='leicht'?'RU-Low':(q==='polster'?'RP-Mid':'RP-Mid');alt=m==='RU-Low'?'RU-Mid':'RP-Low';why.push(P[m].w);if(g!=='run')why.push('Fürs Laufen entwickelt, auch im Training angenehm');return done()}
+ // Wade
+ if(a==='regeneration'){m='SR-CS';alt=g==='run'?'RP-Sleeves':'SCS-LL';why.push(P[m].w,'Unisex');return done()}
+ if(g==='ski'){m=q==='warm'?'SA-CS':(q==='tour'?'ST-CS':'SP-CS');alt=m==='SP-CS'?'SA-CS':'SP-CS';why.push(P[m].w,'Polster und Druckentlastung im Skischuh');return done()}
+ const sock=q==='socke'||(q!=='sleeve'&&['run','trail','out'].includes(g));
+ if(g==='run'){m=sock?'RP-CS':'RP-Sleeves';alt=sock?'RU-CS':'SCS-LL'}
+ else if(g==='trail'){m=sock?'TR-CS':'SCS-LL';alt=sock?'SCS-LL':'TR-CS'}
+ else if(g==='out'){m=sock?'OM-CS':'SCS-LL';alt=sock?'OM-Mid':'OM-CS'}
+ else{m=sock?'RP-CS':'SCS-LL';alt=sock?'SCS-LL':'SR-CS'}
+ why.push(P[m].w);if(auto&&a==='leistung')why.push('Für mehr Ausdauer setzt Kompression an der Wade an, die bei '+name+' viel arbeitet');if(m==='SCS-LL')why.push('Unisex, im Paar, viele Farben');return done()}
+
+function whenText(m){const k=P[m].k;if(m==='SR-CS')return WHENK.recovery;if(/Skisocke/.test(k))return WHENK.ski;if(m==='RP-Ins')return WHENK.insole;if(/Laufsocke|Wandersocke/.test(k))return WHENK.run;if(/Kompressionssocke/.test(k))return WHENK.sock;if(/Sleeves/.test(k))return WHENK.sleeve;if(/Tights|Shirt|Longsleeve/.test(k))return WHENK.wear;return WHEN[grp()]}
+
+function opt(id,b,s,sel,icon){return `<button class="opt${sel?' sel':''}" data-v="${id}">${icon?`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[icon]}</svg>`:''}<b>${b}</b>${s?`<span>${s}</span>`:''}</button>`}
+function head(){const f=flow(),k=Math.min(S.step,f.length-1)+1;return `<div class="bar">${S.step?'<button class="back" id="bk">‹ Zurück</button>':''}<span>Frage ${k} von ${f.length}</span><div class="track"><i style="width:${k/f.length*100}%"></i></div></div>`}
+function render(){
+ const f=$('finder'),fl=flow(),key=fl[S.step];let h='';
+ if(S.step>=fl.length)h=result();
+ else if(key==='a')h=head()+'<p class="q">Was hast du vor?</p><p class="qs">Wähle, was am besten passt.</p><div class="opts two">'+OCC.map(o=>opt(o[0],o[1],o[2],S.a===o[0],o[3])).join('')+'</div>';
+ else if(key==='s')h=head()+'<p class="q">Welchen Sport machst du?</p><p class="qs">Dein Hauptsport reicht.</p><div class="opts three">'+SP.map(o=>opt(o[0],o[1],'',S.s===o[0])).join('')+'</div>';
+ else if(key==='r')h=head()+'<p class="q">Wo brauchst du Support?</p><p class="qs">Bei „Weiß ich nicht“ schlagen wir die passende Stelle für '+esc(sp()[1])+' vor.</p><div class="opts three">'+RG.map(o=>opt(o[0],o[1],'',S.r===o[0])).join('')+'</div>';
+ else if(key==='q'){const Q=Q3[q3key()];h=head()+`<p class="q">${Q[0]}</p><p class="qs">${Q[1]}</p><div class="opts ${Q[2].length>3?'two':'one'}">`+Q[2].map(o=>opt(o[0],o[1],o[2],S.q===o[0])).join('')+'</div>'}
+ else if(key==='g')h=head()+`<p class="q">${GQ[0]}</p><p class="qs">${GQ[1]}</p><div class="opts">`+GQ[2].map(o=>opt(o[0],o[1],o[2],S.g===o[0])).join('')+'</div>';
+ else if(key==='b'){const L=BQ[region()]||BQ.any;h=head()+'<p class="q">Wo und wann spürst du es?</p><p class="qs">Das hilft uns, die passende Lösung zu finden.</p><div class="opts one">'+L.map(o=>opt(o[0],o[1],o[2],S.b===o[0])).join('')+'</div>'}
+ f.innerHTML=h;
+ f.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(key,b.dataset.v));
+ const bk=$('bk');if(bk)bk.onclick=()=>{S.step=Math.min(S.step,flow().length)-1;if(flow()[S.step]==='s'&&S.pre&&S.step>0)S.step--;render()};
+ const rs=$('rs');if(rs)rs.onclick=()=>{Object.assign(S,{step:0,a:null,s:null,r:null,q:null,g:null,b:null,pre:false});track('finder_restart',{});render();f.scrollIntoView({block:'start'})};
+ const cp=$('cp');if(cp)cp.onclick=async()=>{track('finder_share',{sport:S.s});try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#sport-'+S.s);cp.textContent='Link kopiert'}catch(e){cp.textContent='Kopieren nicht möglich'}};
+ f.querySelectorAll('[data-cta]').forEach(a=>a.onclick=()=>track('finder_cta',{product:a.dataset.cta,slot:a.dataset.slot}));
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+function pick(key,v){
+ if(key==='a'&&S.step===0&&!S.a)track('finder_start',{});
+ if(key==='r'&&S.r!==v){S.q=null;S.g=null;S.b=null}
+ if(key==='a'&&S.a!==v){S.q=null;S.b=null}
+ S[key]=v;track('finder_answer',{step:key,value:v});
+ S.step++;
+ if(flow()[S.step]==='s'&&S.pre)S.step++;
+ render();
+ if(innerWidth<900)$('finder').scrollIntoView({block:'start'});
+}
+function result(){
+ const r=rec(),p=P[r.m],a=r.alt&&P[r.alt],name=sp()[1];
+ track('finder_result',{product:r.m,alt:r.alt,region:r.r});
+ const link=SHOP+p.u+'?'+UTM+'&utm_content='+S.a+'-'+S.s+'-'+r.r;
+ const rname=(RG.find(x=>x[0]===r.r)||[])[1];
+ return `<div class="bar"><button class="back" id="bk">‹ Antworten ändern</button><span>Deine Empfehlung</span></div>
+ ${r.flag?`<div class="flag"><b>Bitte zuerst abklären:</b> ${r.flag}</div>`:''}
+ ${r.auto&&!r.flag?`<p class="qs" style="margin:0 0 10px">Unser Vorschlag für ${esc(name)}: <b>${esc(rname)}</b></p>`:''}
+ <div class="res-top">${im(r.m)}<div><span class="badge">${r.flag?'Für später':'Passt am besten'}</span><h3>${esc(p.n)}</h3><div class="price">${eur(p.p)}<small>UVP</small></div><div class="meta">${esc(p.k)} · ${esc(p.t)}</div></div></div>
+ <ul class="why">${[...new Set(r.why)].map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+ ${p.g||p.h?`<div class="info">${esc([p.g,p.h].filter(Boolean).join(' '))}</div>`:''}
+ ${r.note?`<div class="flag">${esc(r.note)}</div>`:''}
+ <div class="when"><b>Wann tragen?</b> ${esc(whenText(r.m))}</div>
+ <div class="ctas"><a class="btn" data-cta="${r.m}" data-slot="main" href="${link}">Zum Produkt und zur Größe</a><button class="btn ghost" id="rs">Neu starten</button></div>
+ ${a?`<a class="alt" data-cta="${r.alt}" data-slot="alt" href="${SHOP+a.u}?${UTM}&utm_content=alt-${S.s}"><span>${im(r.alt)}</span><span><small>Auch passend für ${esc(name)}</small><b>${esc(a.n)}</b> · ${eur(a.p)}<small>${esc(a.k)} · ${esc(a.t)}</small></span></a>`:''}
+ <p class="fine">Orientierung bei der Produktauswahl, keine ärztliche Beratung. <button class="link" id="cp">Link für ${esc(name)} kopieren</button></p>`;
+}
+// statische Bereiche
+$('cats').innerHTML=[['SKS','Bandagen'],['RP-CS','Socken'],['SCS-LL','Sleeves'],['Tights-LW','Wear']].map(([k,l])=>`<div>${im(k)}${l}</div>`).join('');
+$('occ').innerHTML=OCC.map((o,i)=>`<div><span class="big">${i+1}</span><h3>${o[1]}</h3><p>${o[4]}</p><small>${o[5]}</small></div>`).join('');
+const SMAP={laufen:['RP-CS','SCKS','SASD','RP-Ins'],trail:['TR-CS','TR-Mid','OCKS','SASD'],wandern:['OKS','OAS','OM-CS','OM-Mid'],basketball:['SAS','SKS','SKStrap','SCS-Arm'],volleyball:['SAS','SKS','SBS','SKStrap'],handball:['SAS','SKS','SCES','SCS-UL'],fussball:['SAS','SKS','SCS-LL','SCS-UL'],racket:['SEStrap','SWS','SAS','SCES'],ski:['SP-CS','SA-CS','ST-CS','SKS'],fitness:['SWS','SBS','SCKS','SCS-UL'],rad:['SCS-LL','SR-CS','SCKS','SBS']};
+const SDESC={laufen:'Viele gleichförmige Schritte: Wade, Knie und Füße arbeiten am meisten.',trail:'Unebener Untergrund und steile Abstiege fordern Sprunggelenk und Knie.',wandern:'Lange Auf- und Abstiege, schwerer Rucksack, wechselnder Untergrund.',basketball:'Sprünge, Landungen, schnelle Stopps: Sprunggelenk und Knie im Fokus.',volleyball:'Sprünge und Landungen, dazu Rücken und Schulter beim Angriff.',handball:'Antritte, Sprungwürfe und Körperkontakt.',fussball:'Schnelle Richtungswechsel, Sprints und Zweikämpfe.',racket:'Schlagarm, Handgelenk und schnelle Seitwärtsbewegungen.',ski:'Lange Tage im Skischuh, viel Arbeit für Wade und Knie.',fitness:'Schwere Sätze und Stützübungen für Handgelenk, Rücken und Knie.',rad:'Lange Ausfahrten, gleichmäßige Belastung der Beine.'};
+$('sports').innerHTML=SP.filter(s=>SMAP[s[0]]).map(s=>`<div class="sp" id="sp-${s[0]}"><h3>${esc(s[1])}</h3><p>${SDESC[s[0]]}</p><div class="chips">${SMAP[s[0]].map((k,i)=>`<a class="chip${i?'':' main'}" href="${SHOP+P[k].u}?${UTM}">${esc(P[k].n)}</a>`).join('')}</div><button data-s="${s[0]}">Finder für ${esc(s[1])} starten</button></div>`).join('');
+$('sports').querySelectorAll('button').forEach(b=>b.onclick=()=>{Object.assign(S,{step:0,a:null,s:b.dataset.s,r:null,q:null,g:null,b:null,pre:true});render();$('finder').scrollIntoView({block:'start'})});
+let tab=0;
+function drawRow(){
+ $('tabs').innerHTML=CATS.map((c,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${c[0]}</button>`).join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=+b.dataset.i;drawRow();$('row').scrollTo({left:0})});
+ $('row').innerHTML=CATS[tab][1].map(k=>{const p=P[k];return `<article>${im(k)}<h3>${esc(p.n)}</h3><div class="price">${eur(p.p)}<small>UVP</small></div><p>${esc(p.t)}. ${esc(p.w)}</p><a class="btn sm" href="${SHOP+p.u}?${UTM}">Zum Produkt</a></article>`}).join('');
+}
+drawRow();
+const sc=d=>{const c=$('row');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+14),behavior:'smooth'})};
+$('prev').onclick=()=>sc(-1);$('next').onclick=()=>sc(1);
+$('row').addEventListener('keydown',e=>{if(e.key==='ArrowRight')sc(1);if(e.key==='ArrowLeft')sc(-1)});
+$('faqs').innerHTML=JSON.parse($('faqld').textContent).mainEntity.map(q=>`<details><summary>${esc(q.name)}</summary><p>${esc(q.acceptedAnswer.text)}</p></details>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>$('sticky').classList.toggle('show',!e.isIntersecting&&scrollY>200)));io.observe($('finder'));
+// Deep Links: ?sport=basketball&region=knie (Shop) bzw. #sport-basketball / #region-knie (Prototyp)
+function fromLink(){
+ const qs=new URLSearchParams(location.search),h=location.hash;
+ const s=qs.get('sport')||(h.match(/^#sport-(\w+)/)||[])[1],r=qs.get('region')||(h.match(/^#region-(\w+)/)||[])[1];
+ let hit=false;
+ if(s&&SP.some(x=>x[0]===s)){S.s=s;S.pre=true;hit=true}
+ if(r&&RG.some(x=>x[0]===r)){S.r=r;hit=true}
+ if(hit){S.step=0;setTimeout(()=>$('finder').scrollIntoView({block:'start'}),50)}
+}
+fromLink();addEventListener('hashchange',()=>{fromLink();render()});
+const start=d=>{if(d&&d.step!=null)Object.assign(S,d);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
