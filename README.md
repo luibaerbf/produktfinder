@@ -74,7 +74,7 @@ Aufbau des Codes in `index.html`:
 
 Produktdaten und Texte sind im Prototyp noch fest im Code. Für die Umsetzung sollen sie aus der Produktdatenbank bzw. einer gepflegten Regel-/Texttabelle kommen.
 
-Design-Tokens (Shop): Navy `#02263D`, Lime-CTA `#B9FD33` (Text navy), Text `#2B3136`, Pill-Buttons. Headline-Font im Shop ist BFHeadline, im Prototyp ersetzt durch Barlow Condensed; Fließtext Pangea, im Prototyp Inter.
+Design-Tokens (Shop): Navy `#02263D`, Lime-CTA `#B9FD33` (Text navy), Text `#2B3136`, Pill-Buttons. Schrift im Prototyp: Wix Madefor Display (Überschriften) und Wix Madefor Text (Fließtext); Logo als Original-SVG vom Shop.
 
 ## Fragenlogik in Kürze
 
