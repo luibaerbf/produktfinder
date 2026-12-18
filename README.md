@@ -8,21 +8,26 @@ Kernideen:
 - **Empfehlung aus einer festen, freigegebenen Regeltabelle**, nicht aus frei formulierender KI (HWG, MDR, AI Act; siehe Rechtsrahmen).
 - **Eine URL für alle Kanäle:** SEO, SEA, KI-Suche (GEO), Social (Link in Bio, Reels, Ads) und Newsletter, mobile first, im Shop-Look.
 
-Stand: 18.12.2026, Konzeptphase mit klickbarem Prototyp.
+Stand: 18.12.2026, Konzeptphase mit klickbarem Prototyp. Neu im Projekt? Lies [docs/projektverlauf.md](docs/projektverlauf.md) (Auftrag, Entscheidungen, Befunde) und [CLAUDE.md](CLAUDE.md) (Arbeitsregeln, auch für KI-Assistenten).
 
 ## Struktur
 
 ```
 .
 ├── README.md
+├── CLAUDE.md                              Arbeitsregeln und Kontext für KI-Assistenten und neue Mitarbeitende
+├── index.html                             Übersichtsseite für GitHub Pages
 ├── docs/
+│   ├── projektverlauf.md                  Auftrag, Entscheidungen, Befunde, offene Punkte (ersetzt den Chatverlauf)
+│   ├── kniebandagen-vergleich.md          Vergleichstabelle der Kniebandagen (+ assets/)
 │   ├── konzept-kniebandagen-finder.md     Konzept: Ziele, Fragenlogik, Regeltabelle, Seitenaufbau, SEO/SEA/GEO, Tracking
 │   ├── zielgruppen-und-beschwerden.md     Recherche: Segmente, Anlässe, Beschwerden je Sportart, Evidenzlage
 │   └── rechtsrahmen-ki-empfehlungen.md    Einordnung: Darf eine KI empfehlen? (MDR, HWG, AI Act, DSGVO)
 ├── landingpage/
-│   └── knie/
-│       ├── index.html                     Prototyp der Landingpage (HTML/CSS/JS, keine Abhängigkeiten)
-│       └── img.js                         Produktbilder als data-URI (window.IMG)
+│   ├── knie/
+│   │   ├── index.html                     Prototyp der Landingpage (HTML/CSS/JS, keine Abhängigkeiten)
+│   │   └── img.js                         Produktbilder als data-URI (window.IMG)
+│   └── alle/                              Finder für alle Produkte (in Arbeit, eigener PR)
 └── daten/
     ├── README.md                          Beschreibung der Datenfiles
     ├── produktdatenbank_angereichert.xlsx Feed + Website-Daten je Produkt und Variante
@@ -30,6 +35,20 @@ Stand: 18.12.2026, Konzeptphase mit klickbarem Prototyp.
     ├── bauerfeind-sports_sortiment.xlsx   Website-Auslesung: Produkte, Sportart-Matrix, Beschwerden, Seitenstruktur
     └── bauerfeind-sports_sortiment.json   dieselbe Auslesung als JSON
 ```
+
+## Vorschau über GitHub Pages
+
+Einmalig einrichten: im Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch**, Branch **main**, Ordner **/ (root)**, Speichern. Nach ein bis zwei Minuten ist die Vorschau erreichbar unter:
+
+- Übersicht: https://luibaerbf.github.io/produktfinder/
+- Knie-Finder: https://luibaerbf.github.io/produktfinder/landingpage/knie/
+
+Hinweise:
+
+- GitHub Pages für **private** Repositories braucht einen kostenpflichtigen GitHub-Plan (Pro, Team oder Enterprise). Im Free-Plan muss das Repo dafür öffentlich sein.
+- Die Pages-Seite ist **öffentlich erreichbar**, auch wenn das Repo privat ist (nur GitHub Enterprise Cloud kann den Zugriff einschränken). Alle Vorschauseiten haben deshalb `noindex`, damit Suchmaschinen die Entwürfe nicht aufnehmen.
+- Jeder Merge auf `main` aktualisiert die Vorschau automatisch.
+- Die Datei `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert ausliefert.
 
 ## Prototyp lokal ansehen
 
@@ -85,10 +104,11 @@ Details und vollständige Regeltabelle: [docs/konzept-kniebandagen-finder.md](do
 - [ ] Tracking-Events (`finder_start`, `finder_answer`, `finder_result`, `finder_cta`, `finder_restart`, `finder_share`) sind im Prototyp noch nicht eingebaut
 - [ ] Shop-Schriften (BFHeadline, Pangea) statt Ersatzschriften einbinden
 - [ ] Größenberatung im Ergebnis (Messpunkte liegen in der Produktdatenbank)
+- [ ] Bestandssync für den Live-Betrieb (SAP → Middleware ca. 15 min → Spreadsheet 30 min → Finder)
 
 **Inhalt und Sortiment**
 
-- [ ] Ausbau auf Sprunggelenk, Ellenbogen, Achillessehne, Socken und Sleeves
+- [ ] Ausbau auf alle Bandagen, Kompressionssocken/Sleeves und Compression Wear, ohne Merchandise (in Arbeit unter `landingpage/alle/`)
 - [ ] Schulter: in Schwimmen, Volleyball, CrossFit häufig, aber keine Schulterbandage im Sports-Sortiment
 - [ ] Produktseiten nennen weder Medizinprodukt-Status noch Zweckbestimmung; Wirkversprechen teils heikel (siehe Rechtsrahmen)
 
