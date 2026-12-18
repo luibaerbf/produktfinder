@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Produktfinder · Vorschau</title>
+<style>
+:root{color-scheme:light dark;--navy:#02263d;--lime:#b9fd33;--ink:light-dark(#2b3136,#e6edf2);--bg:light-dark(#f4f6f8,#0c1a24);--card:light-dark(#fff,#12293a);--muted:light-dark(#5b6770,#9fb0bc)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:28px 20px}
+header h1{margin:0;font-size:28px;letter-spacing:.02em;text-transform:uppercase}
+header p{margin:6px 0 0;color:#c9d6df}
+main{max-width:880px;margin:0 auto;padding:24px 20px 48px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:600;text-decoration:none}
+.tag{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--muted)}
+.note{margin-top:28px;font-size:14px;color:var(--muted)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<h1>Produktfinder bauerfeind-sports.de</h1>
+<p>Vorschau der Prototypen. Entwurf, Texte nicht freigegeben, keine ärztliche Beratung.</p>
+</header>
+<main>
+<div class="grid">
+<article class="card">
+<span class="tag">Prototyp v1</span>
+<h2>Kniebandagen-Finder</h2>
+<p>Anlass, Sportart, Support-Stufe und bei Beschwerden der Ort. Ergebnis mit Empfehlung, Alternative und „Wann tragen?“.</p>
+<a class="btn" href="landingpage/knie/">Öffnen</a>
+</article>
+<article class="card">
+<span class="tag">In Arbeit</span>
+<h2>Finder für alle Produkte</h2>
+<p>Bandagen, Straps, Socken, Sleeves und Compression Wear (ohne Merchandise). Erscheint hier, sobald der Pull Request gemergt ist.</p>
+<a class="btn" href="landingpage/alle/">Öffnen</a>
+</article>
+</div>
+<p class="note">Konzept, Recherche und Daten: <a href="https://github.com/luibaerbf/produktfinder">Repository</a> (README, docs/, daten/).</p>
+</main>
+</body>
+</html>

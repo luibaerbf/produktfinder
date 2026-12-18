@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kniebandagen-Finder</title>
+<meta name="claude:search" content="Klickbarer Prototyp einer Produktfinder-Landingpage für Sport-Kniebandagen im Stil eines Sport-Onlineshops. Man beantwortet drei bis vier Fragen zu Anlass, Sportart und gewünschtem Support und bekommt eine passende Kniebandage mit Begründung, Alternative und Tragetipps. Darunter Sportart-Übersicht, Produktvergleich und FAQ. Ähnlich einem Produktberater oder Quiz-Funnel.">
+<meta name="description" content="Welche Kniebandage passt zu deinem Sport? In 60 Sekunden zur passenden Bauerfeind Sports Kniebandage – zum Vorbeugen, für mehr Stabilität, bei Beschwerden oder für den Wiedereinstieg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#02263d;--lime:#b9fd33;--ink:light-dark(#2b3136,#e6edf2);--head:light-dark(#02263d,#ffffff);
+--bg:light-dark(#ffffff,#071c2b);--soft:light-dark(#eef0f2,#0d2a3f);--card:light-dark(#ffffff,#0f2f46);--line:light-dark(#dde2e6,#1d4560);--mut:light-dark(#5d6870,#9fb3c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;color:var(--head);text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,56px);color:#fff}
+h2{font-size:clamp(30px,5vw,44px)}
+h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--lime);color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:var(--head)}
+.proto{background:#ffe9a8;color:#3a2c00;font-size:13px;text-align:center;padding:6px 12px}
+/* header */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Barlow Condensed";font-weight:700;font-size:26px;letter-spacing:.5px;text-decoration:none;color:#fff}
+.logo small{font-family:Inter;font-weight:500;font-size:12px;opacity:.75;margin-left:6px;letter-spacing:0}
+header nav{display:flex;gap:20px;font-size:14px}
+header nav a{text-decoration:none;opacity:.9}
+@media(max-width:700px){header nav a:not(:last-child){display:none}}
+/* hero + finder */
+.hero{background:var(--navy);color:#fff;padding:28px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding-top:18px}}
+.hero p.lead{font-size:18px;color:#cfe0ea;margin:14px 0 18px;max-width:34em}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#cfe0ea;padding:0;margin:0;list-style:none}
+.trust li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:middle}
+.prods{display:flex;gap:10px;margin-top:22px}
+.prods img{width:84px;height:84px;border-radius:16px;background:#fff;object-fit:cover}
+@media(max-width:900px){.prods,.trust{display:none}.hero p.lead{font-size:16px;margin:10px 0 0}}
+.finder{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);min-height:460px}
+@media(max-width:600px){.finder{padding:18px 14px;border-radius:16px;min-height:0}}
+.bar{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut);margin-bottom:14px}
+.track{flex:1;height:6px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--navy);border-radius:6px;transition:width .3s}
+:root[data-theme=dark] .track i{background:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track i{background:var(--lime)}}
+.back{background:none;border:0;color:var(--mut);padding:8px 4px;font-size:14px;min-height:44px}
+.q{font-family:"Barlow Condensed";font-weight:700;font-size:28px;line-height:1.1;color:var(--head);margin:0 0 4px}
+.qs{color:var(--mut);font-size:14px;margin:0 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts:not(.three):not(.one) .opt:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:480px){.opts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.opt b{font-weight:600;color:var(--head);font-size:15px}
+.opt span{font-size:13px;color:var(--mut);line-height:1.35}
+.opt:hover{border-color:var(--navy)}
+.opt.sel{border-color:var(--navy);background:var(--soft);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt svg{width:26px;height:26px;margin-bottom:4px;stroke:var(--head);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opts.three .opt{align-items:center;text-align:center;min-height:84px;justify-content:center}
+/* result */
+.res-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.res-top img,.ph{width:120px;height:120px;border-radius:16px;background:#fff;object-fit:cover;border:1px solid var(--line)}
+.ph{display:grid;place-items:center;color:var(--navy);font-weight:700;font-family:"Barlow Condensed";font-size:22px;text-align:center;background:#eef0f2}
+@media(max-width:420px){.res-top{grid-template-columns:92px minmax(0,1fr)}.res-top img,.res-top .ph{width:92px;height:92px}}
+.badge{display:inline-block;background:var(--lime);color:var(--navy);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.price{font-weight:700;color:var(--head);font-size:18px}
+.why{margin:16px 0;padding:0;list-style:none;display:grid;gap:8px}
+.why li{padding-left:28px;position:relative;font-size:15px}
+.why li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:7px;border-left:2.5px solid var(--head);border-bottom:2.5px solid var(--head);transform:rotate(-45deg)}
+.dots{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid #c9cfd4}
+.when{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:12px 0}
+.when b{color:var(--head)}
+.flag{background:light-dark(#fff1f0,#3a1517);border:1px solid light-dark(#f3b9b3,#7a3330);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:12px 0}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ctas .btn{flex:1 1 200px}
+.alt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px;text-decoration:none}
+.alt img{width:56px;height:56px;border-radius:10px;background:#fff}
+.alt small{display:block;color:var(--mut);font-size:12.5px}
+.alt b{color:var(--head)}
+.fine{font-size:12.5px;color:var(--mut);margin-top:14px}
+.kihint{font-size:12.5px;color:var(--mut)}
+/* sections */
+section.band{padding:56px 0}
+section.soft{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh p{margin:6px 0 0;color:var(--mut);max-width:40em}
+.occ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.occ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.occ{grid-template-columns:minmax(0,1fr)}}
+.occ div{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.occ h3{font-size:22px;margin-bottom:6px}
+.occ p{margin:0;font-size:14.5px}
+.occ .big{font-family:"Barlow Condensed";font-weight:700;font-size:40px;line-height:1;color:var(--navy);background:var(--lime);display:inline-block;padding:2px 10px;border-radius:8px;margin-bottom:10px}
+.sports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sports{grid-template-columns:minmax(0,1fr)}}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sp h3{font-size:22px}
+.sp p{font-size:14px;color:var(--mut);margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--soft);color:var(--head);text-decoration:none}
+.chip.main{background:var(--navy);color:#fff}
+.sp button{margin-top:10px;background:none;border:0;padding:6px 0;font-weight:600;color:var(--head);text-decoration:underline;min-height:44px}
+.cmp{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.cmp article{flex:0 0 min(280px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.cmp img,.cmp .ph{width:100%;height:auto;aspect-ratio:1;border-radius:12px;margin-bottom:10px}
+.cmp h3{font-size:22px}
+.cmp dl{margin:10px 0;font-size:14px;display:grid;gap:8px}
+.cmp dt{font-weight:600;color:var(--head)}
+.cmp dd{margin:0}
+.lvl{display:flex;gap:4px;margin-top:3px}.lvl i{flex:1;height:6px;border-radius:3px;background:var(--line)}.lvl i.on{background:var(--navy)}
+:root[data-theme=dark] .lvl i.on{background:var(--lime)}
+.cmp .btn{margin-top:auto}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--head);font-size:18px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;color:var(--head);padding:14px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 16px}
+.faq{max-width:820px}
+footer{background:var(--navy);color:#cfe0ea;padding:30px 0;font-size:13.5px}
+footer a{color:#fff}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;display:none}
+@media(max-width:900px){.sticky.show{display:flex}}
+.sticky .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Brauche ich eine Kniebandage nur bei einer Verletzung?","acceptedAnswer":{"@type":"Answer","text":"Nein. Viele Sportlerinnen und Sportler tragen eine Kniebandage auch vorbeugend bei Sprung- und Stop-and-go-Sportarten, für ein sichereres Gefühl im Knie oder beim Wiedereinstieg nach einer ausgeheilten Verletzung."}},
+{"@type":"Question","name":"Welche Kniebandage ist die richtige für Basketball, Volleyball oder Handball?","acceptedAnswer":{"@type":"Answer","text":"Für viele Sprünge und Richtungswechsel passt der Sports Knee Support mit Pelotte für spürbare Stabilität. Wer es leichter mag, wählt den Sports Compression Knee Support. Bei Beschwerden unterhalb der Kniescheibe ist der Sports Knee Strap gezielt auf die Patellasehne ausgerichtet."}},
+{"@type":"Question","name":"Welche Kniebandage eignet sich zum Wandern?","acceptedAnswer":{"@type":"Answer","text":"Der Outdoor Knee Support gibt mit Pelotte und verstellbaren Gurten Stabilität beim Auf- und Abstieg. Der leichtere Outdoor Compression Knee Support aus Merino-Gestrick bietet moderate Stabilität im Gelände."}},
+{"@type":"Question","name":"Wann sollte ich die Kniebandage tragen?","acceptedAnswer":{"@type":"Answer","text":"Ziehe die Bandage zum Aufwärmen an und trage sie während Training oder Wettkampf. Nach dem Sport kannst du sie wieder ausziehen."}},
+{"@type":"Question","name":"Wie finde ich die richtige Größe?","acceptedAnswer":{"@type":"Answer","text":"Miss den Umfang deines Beins bei leicht gebeugtem Knie an der Stelle, die auf der jeweiligen Produktseite angegeben ist, und wähle die Größe aus der Größentabelle."}}
+]}
+</script>
+</head>
+<body>
+<div class="proto">Prototyp, Stand 18.12.2026: Texte und Logik sind Entwurf und noch nicht von Produktmanagement und Regulatory freigegeben.</div>
+<header><div class="wrap">
+<a class="logo" href="https://www.bauerfeind-sports.de/">BAUERFEIND<small>Sports</small></a>
+<nav><a href="#sportarten">Sportarten</a><a href="#vergleich">Vergleich</a><a href="#faq">FAQ</a><a href="https://www.bauerfeind-sports.de/knie/">Zum Shop</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<h1>Welche Kniebandage passt zu deinem Sport?</h1>
+<p class="lead">Nicht nur nach Verletzungen: Finde in 60 Sekunden die Bandage, die zu deinem Sport, deinem Ziel und deinem Gefühl im Knie passt.</p>
+<ul class="trust"><li>Nur 3 bis 4 Fragen</li><li>Entwickelt mit Athleten</li><li>Schnelle Lieferung</li><li>Kostenlose Retoure</li></ul>
+<div class="prods" id="heroimgs"></div>
+</div>
+<div class="finder" id="finder" aria-live="polite"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sh"><div><h2>Nicht nur bei Verletzungen</h2><p>Eine Kniebandage ist kein Gips. Diese fünf Situationen bringen Sportlerinnen und Sportler am häufigsten zu uns.</p></div></div>
+<div class="occ" id="occ"></div>
+</div></section>
+
+<section class="band soft" id="sportarten"><div class="wrap">
+<div class="sh"><div><h2>Welche Kniebandage für welchen Sport?</h2><p>Unsere Empfehlung je Sportart. Dunkel markiert ist die häufigste Wahl, daneben die Alternative.</p></div></div>
+<div class="sports" id="sports"></div>
+</div></section>
+
+<section class="band" id="vergleich"><div class="wrap">
+<div class="sh"><div><h2>Alle Kniebandagen im Vergleich</h2><p>Von leicht und kaum spürbar bis maximal stabil.</p></div><div class="nav2"><button id="prev" aria-label="Zurück">‹</button><button id="next" aria-label="Weiter">›</button></div></div>
+<div class="cmp" id="cmp" tabindex="0"></div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="wrap faq">
+<h2 style="margin-bottom:14px">Häufige Fragen</h2>
+<div id="faqs"></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Der Kniebandagen-Finder gibt eine Orientierung bei der Produktauswahl und ersetzt keine ärztliche Beratung. Bei starken, anhaltenden oder plötzlich auftretenden Schmerzen, Schwellungen oder nach einem Unfall lass dein Knie bitte ärztlich abklären.</p>
+<p>Preise: UVP laut <a href="https://www.bauerfeind-sports.de/knie/">bauerfeind-sports.de</a>, Stand 18.12.2026.</p>
+</div></footer>
+<div class="sticky" id="sticky"><a class="btn" href="#finder">Finder starten</a></div>
+
+<script src="img.js"></script>
+<script>
+{
+const U='?utm_source=produktfinder&utm_medium=landingpage&utm_campaign=knie';
+const I=window.IMG||{};
+const P={
+sks:{n:'Sports Knee Support',p:'84,90 €',u:'https://www.bauerfeind-sports.de/kniebandage-sports-knee-support/',lv:3,t:'Stabil mit Pelotte',c:[['#4aa3d8','rivera'],['#000','all-black'],['#24282c','black'],['#b8325a','pink'],['#fff','all-white']],m:'Elastische Pelotte, Gripzone, Zugbänder, 3D AirKnit',w:'Stabilisierung, Entlastung, Aktivierung der Muskulatur',e:'Lauf- und Sprungsportarten'},
+sck:{n:'Sports Compression Knee Support',p:'44,90 €',u:'https://www.bauerfeind-sports.de/knee-sleeve-sports-compression-knee-support/',lv:1,t:'Leicht und frei',c:[['#4aa3d8','rivera'],['#1f2b5c','navy'],['#24282c','black'],['#b8325a','pink'],['#f4f4f4','white']],m:'Leichte Silikonbänder, ultraleichtes Gestrick',w:'Moderate Stabilisierung, maximale Bewegungsfreiheit',e:'Allgemeiner Sportgebrauch'},
+str:{n:'Sports Knee Strap',p:'49,90 €',u:'https://www.bauerfeind-sports.de/patellaband-bandage-sports-knee-strap/',lv:2,t:'Gezielt unter der Kniescheibe',c:[['#4aa3d8','rivera'],['#24282c','black'],['#b8325a','pink']],m:'Patella-Pad, schmale Passform, verstellbarer Gurt',w:'Entlastung des Patellasehnenansatzes',e:'Sprung- und Stop-and-go-Sportarten'},
+oks:{n:'Outdoor Knee Support',p:'99,90 €',u:'https://www.bauerfeind-sports.de/kniebandage-wandern-outdoor-knee-support/',lv:3,t:'Stabil im Gelände',c:[['#d6c7a6','sandstone']],m:'Pelotte, verstellbare Gurte, verstärkte Zonen',w:'Stabilität auf unebenem Terrain, beim Auf- und Abstieg',e:'Wandern, Bergsteigen'},
+ock:{n:'Outdoor Compression Knee Support',p:'49,90 €',u:'https://www.bauerfeind-sports.de/knee-sleeve-merino-outdoor-compression-knee-support/',lv:1,t:'Leicht mit Merino',c:[['#d6c7a6','sandstone'],['#24282c','black']],m:'Silikonband, Outdoor-Kompressionsgestrick',w:'Moderate Stabilität im Gelände',e:'Wandern, Trailrunning, Trekking'},
+gt:{n:'GenuTrain',p:'im Sanitätshaus',u:'https://www.bauerfeind.de/',lv:3,t:'Medizinische Bandage',c:[['#8a8f96','titan'],['#24282c','schwarz'],['#dcc8a8','beige']],m:'Omega-Pad, Train-Gestrick, Komfortzone',w:'Schmerzlinderung, Stabilisierung, Aktivierung',e:'Akute und chronische Beschwerden, Arthrose, Instabilität'}
+};
+const ic={
+prevent:'<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/>',
+stable:'<path d="M4 20h16M7 20V10M17 20V10M4 10l8-6 8 6"/>',
+pain:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/>',
+back:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/>',
+perf:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
+const OCC=[
+['vorbeugen','Vorbeugen','Viele Sprünge, Landungen und Richtungswechsel','prevent','Für Sprung- und Stop-and-go-Sport, bevor etwas zwickt.'],
+['stabil','Sicheres Gefühl','Mein Knie fühlt sich manchmal wackelig an','stable','Spürbare Führung, damit du dich auf deinen Sport konzentrierst.'],
+['beschwerden','Beschwerden beim Sport','Es zieht oder drückt bei Belastung','pain','Entlastung bei typischen Überlastungsbeschwerden.'],
+['comeback','Wiedereinstieg','Zurück nach Pause oder ausgeheilter Verletzung','back','Stabilität für die ersten Einheiten zurück im Training.'],
+['performance','Leicht und frei','Kaum spürbar, volle Bewegungsfreiheit','perf','Moderate Kompression für ein gutes Gefühl im Knie.']];
+const SP=[
+['laufen','Laufen','run'],['trail','Trailrunning','out'],['wandern','Wandern und Bergsport','out'],['basketball','Basketball','jump'],['volleyball','Volleyball','jump'],['handball','Handball','jump'],['fussball','Fußball','stop'],['racket','Tennis und Padel','stop'],['ski','Ski und Snowboard','ski'],['fitness','Fitness und Kraft','gym'],['rad','Radsport','gym'],['andere','Anderer Sport','gym']];
+const SUP=[['leicht','Leicht und kaum spürbar','Volle Bewegungsfreiheit'],['stabil','Spürbar stabil','Mehr Führung und Halt'],['gezielt','Gezielt unter der Kniescheibe','Schmaler Strap statt Bandage'],['egal','Weiß ich nicht','Empfiehl mir etwas']];
+const WO=[['vorne','Vorne unter der Kniescheibe','Oft bei Sprüngen, Treppen, Bergab'],['rund','Rund ums Knie oder innen','Bei längerer Belastung, z. B. Laufen'],['bergab','Vor allem beim Bergabgehen','Wandern, lange Abstiege'],['dauer','Auch im Alltag oder in Ruhe','Oder Arthrose bzw. Instabilität bekannt'],['akut','Plötzlich, nach Sturz oder Verdrehen','Mit Schwellung oder Blockade']];
+const WHEN={run:'Zum Aufwärmen anziehen und während des Laufs tragen, auch bei langen Einheiten. Danach ausziehen.',out:'Vor allem auf langen Touren und bei Abstiegen tragen, wenn das Knie am meisten arbeitet.',jump:'In Training und Spiel tragen, ab dem Aufwärmen. Gerade Sprung- und Landetraining ist der richtige Moment.',stop:'In Training und Match tragen, sobald schnelle Antritte und Richtungswechsel dazukommen.',ski:'Auf der Piste tragen, besonders an langen Skitagen und auf hartem oder buckligem Untergrund.',gym:'Bei Einheiten mit Kniebelastung tragen, etwa Kniebeugen, Ausfallschritten oder intensiven Intervallen.'};
+const S={step:0,a:null,s:null,u:null,w:null};
+const $=id=>document.getElementById(id);
+const img=(k,alt)=>I[k]?`<img src="${I[k]}" alt="${alt||P[k].n}" loading="lazy">`:`<div class="ph">${P[k].n}</div>`;
+const grp=()=>(SP.find(x=>x[0]===S.s)||[,,'gym'])[2];
+const steps=()=>S.a==='beschwerden'?4:3;
+
+function rec(){
+ const g=grp(),out=g==='out',a=S.a,u=S.u,why=[];let m,alt,flag='',note='';
+ const sp=(SP.find(x=>x[0]===S.s)||[])[1]||'deinen Sport';
+ if(a==='beschwerden'&&S.w==='akut'){flag='Plötzliche Schmerzen nach einem Sturz oder Verdrehen, mit Schwellung oder Blockade, lässt du bitte zuerst ärztlich abklären. Eine Bandage kann danach beim Wiedereinstieg helfen.';m=out?'oks':'sks';alt=out?'ock':'sck';why.push('Für die Zeit nach der ärztlichen Freigabe','Stabilisierung beim Wiedereinstieg ins Training');return{m,alt,why,flag,note};}
+ if(a==='beschwerden'&&S.w==='dauer'){m='gt';alt=out?'oks':'sks';note='Bei Beschwerden auch im Alltag, bekannter Arthrose oder Instabilität ist die medizinische Bandage GenuTrain im Sanitätshaus die passende Adresse. Sprich am besten vorher mit deiner Ärztin oder deinem Arzt.';why.push('Medizinische Bandage für akute und chronische Beschwerden','Anpassung und Beratung im Sanitätshaus');return{m,alt,why,flag,note};}
+ if(a==='beschwerden'){
+  if(S.w==='vorne'){m='str';alt=out?'oks':'sks';why.push('Das Patella-Pad entlastet gezielt den Patellasehnenansatz unter der Kniescheibe','Schmal und leicht, stört bei Sprüngen und Antritten kaum');}
+  else if(S.w==='bergab'){m=u==='leicht'?'ock':'oks';alt=m==='oks'?'ock':'oks';why.push('Stabilität beim Auf- und Abstieg','Für unebenes Terrain gemacht');}
+  else{m=out?'oks':(u==='leicht'?'sck':'sks');alt=m==='sks'?'str':(m==='sck'?'sks':'ock');why.push(m==='sck'?'Moderate Kompression, kaum spürbar':'Die Pelotte stabilisiert und entlastet bei Belastung','Gemacht für '+sp);}
+ } else {
+  const pick=lv=>out?(lv==='leicht'?'ock':'oks'):(lv==='leicht'?'sck':'sks');
+  if(u==='gezielt'){m='str';alt=out?'oks':'sks';why.push('Gezielte Entlastung unterhalb der Kniescheibe','Minimalistisch: Strap statt Bandage');}
+  else if(u==='leicht'||u==='stabil'){m=pick(u);}
+  else m=pick((a==='performance'||(a==='vorbeugen'&&(g==='run'||g==='gym'||out)))?'leicht':'stabil');
+  if(m!=='str'){alt={sks:'sck',sck:'sks',oks:'ock',ock:'oks'}[m];
+   if(a==='comeback')why.push(m==='sks'||m==='oks'?'Spürbare Führung für die ersten Einheiten nach der Pause':'Leichtes Gefühl von Halt beim Wiedereinstieg');
+   if(a==='vorbeugen')why.push(g==='jump'||g==='stop'?'Stabilisiert bei Sprüngen, Landungen und Richtungswechseln':'Verbessertes Gefühl für dein Knie bei jeder Bewegung');
+   if(a==='stabil')why.push('Mehr Sicherheitsgefühl, wenn das Knie wackelig wirkt');
+   if(a==='performance')why.push('Maximale Bewegungsfreiheit, du spürst sie kaum');
+   why.push(P[m].w+'.','Passt zu '+sp);}
+ }
+ if(S.a==='comeback')note='Wieder einsteigen nach einer Verletzung: am besten erst nach ärztlicher Freigabe.';
+ return{m,alt,why,flag,note};
+}
+
+function opt(id,b,s,sel,icon){return `<button class="opt${sel?' sel':''}" data-v="${id}">${icon?`<svg viewBox="0 0 24 24">${ic[icon]}</svg>`:''}<b>${b}</b>${s?`<span>${s}</span>`:''}</button>`}
+function head(){const n=steps(),k=S.step+1;return `<div class="bar">${S.step?'<button class="back" id="bk">‹ Zurück</button>':''}<span>Frage ${k} von ${n}</span><div class="track"><i style="width:${k/n*100}%"></i></div></div>`}
+function render(){
+ const f=$('finder');let h='';
+ if(S.step===0)h=head()+'<p class="q">Was hast du vor?</p><p class="qs">Wähle, was am besten passt.</p><div class="opts">'+OCC.map(o=>opt(o[0],o[1],o[2],S.a===o[0],o[3])).join('')+'</div>';
+ else if(S.step===1)h=head()+'<p class="q">Welchen Sport machst du?</p><p class="qs">Dein Hauptsport reicht.</p><div class="opts three">'+SP.map(o=>opt(o[0],o[1],'',S.s===o[0])).join('')+'</div>';
+ else if(S.step===2)h=head()+'<p class="q">Wie viel Support willst du spüren?</p><p class="qs">Kein Richtig oder Falsch.</p><div class="opts">'+SUP.map(o=>opt(o[0],o[1],o[2],S.u===o[0])).join('')+'</div>';
+ else if(S.step===3)h=head()+'<p class="q">Wo und wann spürst du es?</p><p class="qs">Das hilft uns, die passende Lösung zu finden.</p><div class="opts one">'+WO.map(o=>opt(o[0],o[1],o[2],S.w===o[0])).join('')+'</div>';
+ else h=result();
+ f.innerHTML=h;
+ f.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickv(b.dataset.v));
+ const bk=$('bk');if(bk)bk.onclick=()=>{S.step=S.step===9?steps()-1:S.step-1;render()};
+ const rs=$('rs');if(rs)rs.onclick=()=>{Object.assign(S,{step:0,a:null,s:null,u:null,w:null,pre:false});render();f.scrollIntoView({block:'start'})};
+ const cp=$('cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#sport-'+S.s);cp.textContent='Link kopiert'}catch(e){cp.textContent='Kopieren nicht möglich'}};
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+function pickv(v){
+ if(S.step===0)S.a=v;else if(S.step===1)S.s=v;else if(S.step===2)S.u=v;else S.w=v;
+ S.step=S.step+1>=steps()?9:S.step+1;
+ if(S.step===1&&S.pre)S.step=2;
+ render();
+ if(innerWidth<900)$('finder').scrollIntoView({block:'start'});
+}
+function result(){
+ const r=rec(),p=P[r.m],a=P[r.alt],sp=(SP.find(x=>x[0]===S.s)||[])[1];
+ const link=r.m==='gt'?'https://www.bauerfeind.de/':p.u+U+'&utm_content='+S.a+'-'+S.s;
+ return `<div class="bar"><button class="back" id="bk">‹ Antworten ändern</button><span>Deine Empfehlung</span></div>
+ ${r.flag?`<div class="flag"><b>Bitte zuerst abklären:</b> ${r.flag}</div>`:''}
+ <div class="res-top">${img(r.m)}<div><span class="badge">${r.flag?'Für später':'Passt am besten'}</span><h3>${p.n}</h3><div class="price">${p.p}</div><div class="dots">${p.c.map(c=>`<i class="dot" style="background:${c[0]}" title="${c[1]}"></i>`).join('')}<span>${p.c.length} Farben</span></div></div></div>
+ <ul class="why">${r.why.map(w=>`<li>${w}</li>`).join('')}</ul>
+ ${r.note?`<div class="flag">${r.note}</div>`:''}
+ <div class="when"><b>Wann tragen?</b> ${WHEN[grp()]}</div>
+ <div class="ctas"><a class="btn" href="${link}">${r.m==='gt'?'Mehr zu GenuTrain':'Zum Produkt und zur Größe'}</a><button class="btn ghost" id="rs">Neu starten</button></div>
+ <a class="alt" href="${a.u}${U}"><span>${img(r.alt)}</span><span><small>Auch passend für ${sp}</small><b>${a.n}</b> · ${a.p}<small>${a.t}</small></span></a>
+ <p class="fine">Orientierung bei der Produktauswahl, keine ärztliche Beratung. <button class="back" id="cp" style="min-height:0;padding:0;text-decoration:underline">Link für ${sp} kopieren</button></p>`;
+}
+// static sections
+$('heroimgs').innerHTML=['sks','sck','str','oks'].map(k=>img(k)).join('');
+$('occ').innerHTML=OCC.map((o,i)=>`<div><span class="big">${i+1}</span><h3>${o[1]}</h3><p>${o[4]}</p></div>`).join('');
+const SMAP={run:['sck','sks','str'],out:['oks','ock','str'],jump:['sks','str','sck'],stop:['sks','sck'],ski:['sks','oks'],gym:['sck','sks']};
+const SDESC={run:'Viele gleichförmige Schritte, oft lange Distanzen.',out:'Unebener Untergrund, lange Auf- und Abstiege.',jump:'Sprünge, Landungen und schnelle Stopps.',stop:'Antritte, Abstoppen und Richtungswechsel.',ski:'Lange Tage, wechselnde Pisten, viel Kniearbeit.',gym:'Kniebeugen, Ausfallschritte, gleichmäßige Belastung.'};
+$('sports').innerHTML=SP.filter(s=>s[0]!=='andere').map(s=>`<div class="sp" id="sp-${s[0]}"><h3>Kniebandage ${s[1]}</h3><p>${SDESC[s[2]]}</p><div class="chips">${SMAP[s[2]].map((k,i)=>`<a class="chip${i?'':' main'}" href="${P[k].u}${U}">${P[k].n}</a>`).join('')}</div><button data-s="${s[0]}">Finder für ${s[1]} starten</button></div>`).join('');
+$('sports').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.s=b.dataset.s;S.pre=true;S.step=0;S.a=null;S.u=null;S.w=null;render();$('finder').scrollIntoView({block:'start'})});
+$('cmp').innerHTML=['sck','sks','str','ock','oks','gt'].map(k=>{const p=P[k];return `<article>${img(k)}<h3>${p.n}</h3><div class="price">${p.p}</div><dl><dt>Support</dt><dd>${p.t}<div class="lvl">${[1,2,3].map(i=>`<i class="${i<=p.lv?'on':''}"></i>`).join('')}</div></dd><dt>Wirkung</dt><dd>${p.w}</dd><dt>Merkmale</dt><dd>${p.m}</dd><dt>Einsatz</dt><dd>${p.e}</dd></dl><div class="dots" style="margin-bottom:12px">${p.c.map(c=>`<i class="dot" style="background:${c[0]}" title="${c[1]}"></i>`).join('')}</div><a class="btn" href="${p.u}${k==='gt'?'':U}">${k==='gt'?'Im Sanitätshaus':'Zum Produkt'}</a></article>`}).join('');
+const sc=d=>{const c=$('cmp');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+14),behavior:'smooth'})};
+$('prev').onclick=()=>sc(-1);$('next').onclick=()=>sc(1);
+$('cmp').addEventListener('keydown',e=>{if(e.key==='ArrowRight')sc(1);if(e.key==='ArrowLeft')sc(-1)});
+const FAQ=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(s=>JSON.parse(s.textContent).mainEntity);
+$('faqs').innerHTML=FAQ.map(q=>`<details><summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p></details>`).join('');
+// sticky CTA on mobile when finder out of view
+const io=new IntersectionObserver(es=>es.forEach(e=>$('sticky').classList.toggle('show',!e.isIntersecting&&scrollY>200)));io.observe($('finder'));
+// deep link e.g. #sport-basketball (Link in Bio, Ads)
+const fromHash=()=>{const m=location.hash.match(/^#sport-(\w+)/);if(m&&SP.some(s=>s[0]===m[1])){S.s=m[1];S.pre=true;S.step=0;setTimeout(()=>$('finder').scrollIntoView({block:'start'}),50)}};
+fromHash();addEventListener('hashchange',()=>{fromHash();render()});
+const start=d=>{if(d&&d.step!=null)Object.assign(S,d);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
